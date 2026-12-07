@@ -1,0 +1,4 @@
+- **A 09:00 07/12 (`'T2,T4,T6'`):** Kiểm tra trường hợp thông thường trong giờ hành chính, bắt các lỗi quên lọc việc đã xong (`T5`), chỉ lấy việc hôm nay hoặc chỉ lấy việc ngày mai.
+- **B 02:00 07/12 (`'T2,T4,T6'`):** Kiểm tra lúc sáng sớm trước 07:00 để bắt lỗi hàm lấy ngày theo giờ UTC (bị lùi về ngày 06/12 và trả nhầm `T1,T2`).
+- **C 09:00 31/12 (`'T7'`):** Kiểm tra ngày cuối tháng/cuối năm để bắt lỗi tính ngày mai bằng cách cộng trực tiếp 1 vào số ngày (tạo ra `2026-12-32` thay vì `2027-01-01`, làm sót `T7`).
+- **D 09:00 10/12 (`''`):** Kiểm tra trường hợp biên không có việc nào sắp đến hạn và đảm bảo việc quá hạn hoặc không có hạn (`T8`) không bị lọc nhầm.
